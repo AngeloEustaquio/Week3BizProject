@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PackedMeal | Affordable weekly meals</title>
+<style>
+  :root { --green:#14432f; --cream:#fbf6ea; --card:#fff; --orange:#e8622c; --ink:#1d241f; --muted:#5c665f; --line:#e4dcc8; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body { font-family:system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--cream); color:var(--ink); line-height:1.6; }
+  .wrap { width:min(1040px,100% - 32px); margin:auto; }
+  header { background:var(--green); color:var(--cream); }
+  nav { display:flex; justify-content:space-between; align-items:center; padding:18px 0; }
+  nav strong { font-size:1.3rem; }
+  nav a { color:var(--cream); text-decoration:none; margin-left:18px; }
+  .hero { padding:64px 0 80px; }
+  h1 { font-size:clamp(2.2rem,6vw,4rem); line-height:1.05; max-width:14ch; letter-spacing:-.02em; }
+  .hero p { margin:20px 0 28px; max-width:46ch; font-size:1.15rem; opacity:.9; }
+  .btn { display:inline-block; background:var(--orange); color:#fff; border:0; border-radius:8px; padding:14px 26px; font:600 1rem inherit; font-family:inherit; cursor:pointer; text-decoration:none; }
+  .btn:disabled { opacity:.6; cursor:wait; }
+  section { padding:56px 0; }
+  h2 { font-size:1.8rem; margin-bottom:22px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:24px; display:flex; flex-direction:column; gap:10px; }
+  .card p { color:var(--muted); }
+  .price { font-size:2rem; font-weight:700; color:var(--green); }
+  .price small { font-size:.9rem; font-weight:400; color:var(--muted); }
+  .card .btn { margin-top:auto; text-align:center; }
+  table { width:100%; border-collapse:collapse; background:var(--card); border-radius:14px; overflow:hidden; }
+  th,td { text-align:left; padding:12px 16px; border-bottom:1px solid var(--line); }
+  th { background:var(--green); color:var(--cream); }
+  form { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:24px; display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
+  label { display:flex; flex-direction:column; gap:6px; font-weight:600; }
+  input,select,textarea { font:inherit; padding:11px; border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--ink); width:100%; }
+  .full { grid-column:1/-1; }
+  #total { font-size:1.3rem; font-weight:700; }
+  #error { color:#b3261e; font-weight:600; }
+  #receipt { background:var(--green); color:var(--cream); border-radius:14px; padding:28px; }
+  #receipt dl { display:grid; grid-template-columns:auto 1fr; gap:8px 20px; margin:18px 0 22px; }
+  #receipt dt { opacity:.7; }
+  #receipt dd { font-weight:600; overflow-wrap:anywhere; }
+  [hidden] { display:none !important; }
+  footer { text-align:center; padding:28px 0; color:var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <strong style="display:flex;align-items:center;gap:10px"><svg width="40" height="40" viewBox="0 0 48 48" role="img" aria-label="PackedMeal logo"><rect x="2" y="2" width="44" height="44" rx="12" fill="#e8622c"/><path d="M18 18v-3a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v3" fill="none" stroke="#fbf6ea" stroke-width="2.5" stroke-linecap="round"/><rect x="9" y="18" width="30" height="20" rx="5" fill="#fbf6ea"/><path d="M24 22v12" stroke="#e8622c" stroke-width="2" stroke-linecap="round"/><circle cx="16.5" cy="28" r="4" fill="#14432f"/><path d="M29 33c0-6 3-9 8-9 0 6-3 9-8 9z" fill="#14432f"/><path d="M29 33l5-6" stroke="#fbf6ea" stroke-width="1.2" stroke-linecap="round"/></svg>Packed<span style="color:#e8622c">Meal</span></strong>
+      <div><a href="#plans">Plans</a><a href="#menu">Menu</a><a href="#plans">Order</a></div>
+    </nav>
+    <div class="hero">
+      <h1>Real food, packed for your busy week.</h1>
+      <p>Pre-prepared lunch and dinner for students and employees. Affordable, nutritious and ready when you are.</p>
+      <a class="btn" href="#plans">Order your week</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2>Why PackedMeal?</h2>
+    <div class="grid">
+      <div class="card"><h3>💸 Affordable</h3><p>Weekly packages that are kind to a student budget and a salary before payday.</p></div>
+      <div class="card"><h3>🥗 Nutritious</h3><p>Balanced meals with protein, grains and vegetables.</p></div>
+      <div class="card"><h3>⏱️ Convenient</h3><p>No shopping, cooking or washing pots. Heat and eat.</p></div>
+    </div>
+  </section>
+
+  <section id="plans">
+    <h2>Weekly meal packages</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Lunch Pack</h3><p>5 lunches for school or work days.</p>
+        <div class="price">AED 90 <small>/ week</small></div>
+        <a class="btn" href="#order" data-plan="lunch" data-price="90">Choose lunch</a>
+      </div>
+      <div class="card">
+        <h3>Dinner Pack</h3><p>5 dinners so you can skip cooking tonight.</p>
+        <div class="price">AED 100 <small>/ week</small></div>
+        <a class="btn" href="#order" data-plan="dinner" data-price="100">Choose dinner</a>
+      </div>
+      <div class="card">
+        <h3>Full Day Pack</h3><p>5 lunches and 5 dinners. Best value.</p>
+        <div class="price">AED 175 <small>/ week</small></div>
+        <a class="btn" href="#order" data-plan="full" data-price="175">Choose full day</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu">
+    <h2>This week's menu</h2>
+    <table>
+      <tr><th>Day</th><th>Lunch</th><th>Dinner</th></tr>
+      <tr><td>Monday</td><td>Chicken rice bowl</td><td>Lentil soup and bread</td></tr>
+      <tr><td>Tuesday</td><td>Beef and vegetable stir-fry</td><td>Grilled fish with potatoes</td></tr>
+      <tr><td>Wednesday</td><td>Chickpea curry with rice</td><td>Chicken pasta</td></tr>
+      <tr><td>Thursday</td><td>Chicken wrap and salad</td><td>Vegetable biryani</td></tr>
+      <tr><td>Friday</td><td>Chicken adobo with rice</td><td>Beef kofta with couscous</td></tr>
+    </table>
+  </section>
+
+  <section id="order" hidden>
+    <h2>Place your order</h2>
+
+    <form id="orderForm">
+      <input type="hidden" name="plan">
+      <div class="full">Your package: <strong id="chosen"></strong> · <a href="#plans">Change</a></div>
+      <label>Your name <input name="name" required maxlength="80"></label>
+      <label>Phone number <input name="phone" type="tel" required maxlength="20"></label>
+      <label>I am a
+        <select name="customerType"><option>Student</option><option>Employee</option><option>Busy individuals</option><option>Other</option></select>
+      </label>
+      <label>Number of weeks <input name="weeks" type="number" min="1" max="8" value="1" required></label>
+      <label class="full">Delivery address <input name="address" required maxlength="200"></label>
+      <label class="full">Notes (allergies, preferences) <textarea name="notes" rows="3" maxlength="300"></textarea></label>
+      <div class="full" id="total"></div>
+      <div class="full" id="error" role="alert"></div>
+      <div class="full"><button class="btn" type="submit">Place order</button></div>
+    </form>
+
+    <div id="receipt" hidden aria-live="polite">
+      <h2>🚀 Order received!</h2>
+      <dl>
+        <dt>Order no.</dt><dd id="rId"></dd>
+        <dt>Name</dt><dd id="rName"></dd>
+        <dt>Order</dt><dd id="rOrder"></dd>
+        <dt>Total</dt><dd id="rTotal"></dd>
+        <dt>Delivery time</dt><dd id="rTime"></dd>
+      </dl>
+      <button class="btn" id="again">Order again</button>
+    </div>
+  </section>
+</main>
+
+<footer>PackedMeal · Affordable, nutritious, convenient.</footer>
+
+<script>
+  const form = document.getElementById('orderForm');
+  const receipt = document.getElementById('receipt');
+  const errorBox = document.getElementById('error');
+  const set = (id, text) => document.getElementById(id).textContent = text;
+
+  const orderSection = document.getElementById('order');
+  let pack; // the package the customer clicked
+
+  function updateTotal() {
+    if (pack) set('total', 'Total: AED ' + pack.price * (Number(form.weeks.value) || 0));
+  }
+  form.addEventListener('input', updateTotal);
+
+  document.querySelectorAll('[data-plan]').forEach(link =>
+    link.addEventListener('click', () => {
+      const card = link.closest('.card');
+      pack = { price: Number(link.dataset.price) };
+      form.plan.value = link.dataset.plan;
+      set('chosen', card.querySelector('h3').textContent + ' (AED ' + pack.price + ' / week)');
+      errorBox.textContent = '';
+      orderSection.hidden = false;
+      form.hidden = false;
+      receipt.hidden = true;
+      updateTotal();
+    }));
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    errorBox.textContent = '';
+    const button = form.querySelector('button');
+    button.disabled = true;
+
+    try {
+      const response = await fetch('/api/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+      });
+      const order = await response.json();
+      if (!response.ok) throw new Error(order.error);
+
+      set('rId', '#' + order.id);
+      set('rName', order.name);
+      set('rOrder', order.plan + ' × ' + order.weeks + ' week(s)');
+      set('rTotal', 'AED ' + order.total);
+      set('rTime', order.deliveryTime);
+      form.reset();
+      updateTotal();
+      form.hidden = true;
+      receipt.hidden = false;
+      receipt.scrollIntoView();
+    } catch (err) {
+      errorBox.textContent = 'Order not sent. ' + (err.message || 'Is the server running?');
+    } finally {
+      button.disabled = false;
+    }
+  });
+
+  document.getElementById('again').addEventListener('click', () => {
+    orderSection.hidden = true;
+    document.getElementById('plans').scrollIntoView();
+  });
+</script>
+</body>
+</html>
