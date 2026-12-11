@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PackedMeal | Affordable weekly meals</title>
+<title>EZ Eats | Affordable weekly meals</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='2' y='2' width='44' height='44' rx='12' fill='%23e8622c'/%3E%3Cpath d='M17 11h14L17 23h14' fill='none' stroke='%23fbf6ea' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M10 27h28c0 8-6 14-14 14S10 35 10 27z' fill='%23fbf6ea'/%3E%3Cpath d='M19 33q5 4 10 0' fill='none' stroke='%2314432f' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
   :root { --green:#14432f; --cream:#fbf6ea; --card:#fff; --orange:#e8622c; --ink:#1d241f; --muted:#5c665f; --line:#e4dcc8; }
   * { box-sizing:border-box; margin:0; padding:0; }
@@ -40,6 +41,14 @@
   #receipt dl { display:grid; grid-template-columns:auto 1fr; gap:8px 20px; margin:18px 0 22px; }
   #receipt dt { opacity:.7; }
   #receipt dd { font-weight:600; overflow-wrap:anywhere; }
+  #cooking { background:var(--green); color:var(--cream); border-radius:14px; padding:44px 28px; text-align:center; }
+  #cooking svg { width:96px; height:96px; }
+  #cooking p { margin-top:12px; font-size:1.2rem; font-weight:600; }
+  #cooking .bowl { animation:bowlBounce .6s ease-in-out infinite alternate; }
+  #cooking .steam { stroke-dasharray:60; animation:steamRise 1.2s ease-in-out infinite; }
+  @keyframes bowlBounce { to { transform:translateY(-3px); } }
+  @keyframes steamRise { 0% { stroke-dashoffset:60; opacity:0; } 50% { opacity:1; } 100% { stroke-dashoffset:0; opacity:0; } }
+  @media (prefers-reduced-motion:reduce) { #cooking .bowl, #cooking .steam { animation:none; } }
   [hidden] { display:none !important; }
   footer { text-align:center; padding:28px 0; color:var(--muted); }
 </style>
@@ -49,7 +58,7 @@
 <header>
   <div class="wrap">
     <nav>
-      <strong style="display:flex;align-items:center;gap:10px"><svg width="40" height="40" viewBox="0 0 48 48" role="img" aria-label="PackedMeal logo"><rect x="2" y="2" width="44" height="44" rx="12" fill="#e8622c"/><path d="M18 18v-3a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v3" fill="none" stroke="#fbf6ea" stroke-width="2.5" stroke-linecap="round"/><rect x="9" y="18" width="30" height="20" rx="5" fill="#fbf6ea"/><path d="M24 22v12" stroke="#e8622c" stroke-width="2" stroke-linecap="round"/><circle cx="16.5" cy="28" r="4" fill="#14432f"/><path d="M29 33c0-6 3-9 8-9 0 6-3 9-8 9z" fill="#14432f"/><path d="M29 33l5-6" stroke="#fbf6ea" stroke-width="1.2" stroke-linecap="round"/></svg>Packed<span style="color:#e8622c">Meal</span></strong>
+      <strong style="display:flex;align-items:center;gap:10px"><svg width="40" height="40" viewBox="0 0 48 48" role="img" aria-label="EZ Eats logo"><rect x="2" y="2" width="44" height="44" rx="12" fill="#e8622c"/><path d="M17 11h14L17 23h14" fill="none" stroke="#fbf6ea" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 27h28c0 8-6 14-14 14S10 35 10 27z" fill="#fbf6ea"/><path d="M19 33q5 4 10 0" fill="none" stroke="#14432f" stroke-width="2.2" stroke-linecap="round"/></svg>EZ <span style="color:#e8622c">Eats</span></strong>
       <div><a href="#plans">Plans</a><a href="#menu">Menu</a><a href="#plans">Order</a></div>
     </nav>
     <div class="hero">
@@ -62,7 +71,7 @@
 
 <main class="wrap">
   <section>
-    <h2>Why PackedMeal?</h2>
+    <h2>Why EZ Eats?</h2>
     <div class="grid">
       <div class="card"><h3>💸 Affordable</h3><p>Weekly packages that are kind to a student budget and a salary before payday.</p></div>
       <div class="card"><h3>🥗 Nutritious</h3><p>Balanced meals with protein, grains and vegetables.</p></div>
@@ -122,6 +131,14 @@
       <div class="full"><button class="btn" type="submit">Place order</button></div>
     </form>
 
+    <div id="cooking" hidden aria-live="polite">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path class="steam" d="M17 8h14L17 20h14" fill="none" stroke="#e8622c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <g class="bowl"><path d="M10 27h28c0 8-6 14-14 14S10 35 10 27z" fill="#fbf6ea"/><path d="M19 33q5 4 10 0" fill="none" stroke="#14432f" stroke-width="2.2" stroke-linecap="round"/></g>
+      </svg>
+      <p>Packing your order…</p>
+    </div>
+
     <div id="receipt" hidden aria-live="polite">
       <h2>🚀 Order received!</h2>
       <dl>
@@ -136,11 +153,13 @@
   </section>
 </main>
 
-<footer>PackedMeal · Affordable, nutritious, convenient.</footer>
+<footer>EZ Eats · Affordable, nutritious, convenient.</footer>
 
 <script>
   const form = document.getElementById('orderForm');
   const receipt = document.getElementById('receipt');
+  const cooking = document.getElementById('cooking');
+  const wait = (ms) => new Promise(resolve => setTimeout(resolve, ms));
   const errorBox = document.getElementById('error');
   const set = (id, text) => document.getElementById(id).textContent = text;
 
@@ -188,6 +207,10 @@
       form.reset();
       updateTotal();
       form.hidden = true;
+      cooking.hidden = false;
+      cooking.scrollIntoView();
+      await wait(2200);
+      cooking.hidden = true;
       receipt.hidden = false;
       receipt.scrollIntoView();
     } catch (err) {
