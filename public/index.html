@@ -1,272 +1,1052 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EZ Eats | Affordable weekly meals</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='2' y='2' width='44' height='44' rx='12' fill='%23e8622c'/%3E%3Cpath d='M17 11h14L17 23h14' fill='none' stroke='%23fbf6ea' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M10 27h28c0 8-6 14-14 14S10 35 10 27z' fill='%23fbf6ea'/%3E%3Cpath d='M19 33q5 4 10 0' fill='none' stroke='%2314432f' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
-<style>
-  :root { --green:#14432f; --cream:#fbf6ea; --card:#fff; --orange:#e8622c; --ink:#1d241f; --muted:#5c665f; --line:#e4dcc8; }
-  * { box-sizing:border-box; margin:0; padding:0; }
-  html { scroll-behavior:smooth; }
-  body { font-family:system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--cream); color:var(--ink); line-height:1.6; }
-  .wrap { width:min(1040px,100% - 32px); margin:auto; }
-  header { background:var(--green); color:var(--cream); }
-  nav { display:flex; justify-content:space-between; align-items:center; padding:18px 0; }
-  nav strong { font-size:1.3rem; }
-  nav a { color:var(--cream); text-decoration:none; margin-left:18px; }
-  .hero { padding:64px 0 80px; }
-  h1 { font-size:clamp(2.2rem,6vw,4rem); line-height:1.05; max-width:14ch; letter-spacing:-.02em; }
-  .hero p { margin:20px 0 28px; max-width:46ch; font-size:1.15rem; opacity:.9; }
-  .btn { display:inline-block; background:var(--orange); color:#fff; border:0; border-radius:8px; padding:14px 26px; font-weight:600; font-size:1rem; font-family:inherit; cursor:pointer; text-decoration:none; }
-  .btn:disabled { opacity:.6; cursor:wait; }
-  section { padding:56px 0; }
-  h2 { font-size:1.8rem; margin-bottom:22px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:24px; display:flex; flex-direction:column; gap:10px; }
-  .card p { color:var(--muted); }
-  .price { font-size:2rem; font-weight:700; color:var(--green); }
-  .price small { font-size:.9rem; font-weight:400; color:var(--muted); }
-  .card .btn { margin-top:auto; text-align:center; }
-  table { width:100%; border-collapse:collapse; background:var(--card); border-radius:14px; overflow:hidden; }
-  th,td { text-align:left; padding:12px 16px; border-bottom:1px solid var(--line); }
-  th { background:var(--green); color:var(--cream); }
-  form { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:24px; display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
-  label { display:flex; flex-direction:column; gap:6px; font-weight:600; }
-  input,select,textarea { font:inherit; padding:11px; border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--ink); width:100%; }
-  .full { grid-column:1/-1; }
-  #total { font-size:1.3rem; font-weight:700; }
-  #error { color:#b3261e; font-weight:600; }
-  #receipt { background:var(--green); color:var(--cream); border-radius:14px; padding:28px; }
-  #receipt dl { display:grid; grid-template-columns:auto 1fr; gap:8px 20px; margin:18px 0 22px; }
-  #receipt dt { opacity:.7; }
-  #receipt dd { font-weight:600; overflow-wrap:anywhere; }
-  #cooking { background:var(--green); color:var(--cream); border-radius:14px; padding:44px 28px; text-align:center; }
-  #cooking svg { width:96px; height:96px; }
-  #cooking p { margin-top:12px; font-size:1.2rem; font-weight:600; }
-  #cooking .bowl { animation:bowlBounce .6s ease-in-out infinite alternate; }
-  #cooking .steam { stroke-dasharray:60; animation:steamRise 1.2s ease-in-out infinite; }
-  @keyframes bowlBounce { to { transform:translateY(-3px); } }
-  @keyframes steamRise { 0% { stroke-dashoffset:60; opacity:0; } 50% { opacity:1; } 100% { stroke-dashoffset:0; opacity:0; } }
-  @media (prefers-reduced-motion:reduce) { #cooking .bowl, #cooking .steam { animation:none; } }
-  .contact { text-align:center; }
-  .contact p { color:var(--muted); margin-bottom:20px; }
-  .contact-actions { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
-  .btn.alt { background:var(--green); }
-  [hidden] { display:none !important; }
-  footer { text-align:center; padding:28px 0; color:var(--muted); }
-</style>
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EZ Eats | Affordable weekly meals</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='2' y='2' width='44' height='44' rx='12' fill='%23e8622c'/%3E%3Cpath d='M17 11h14L17 23h14' fill='none' stroke='%23fbf6ea' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M10 27h28c0 8-6 14-14 14S10 35 10 27z' fill='%23fbf6ea'/%3E%3Cpath d='M19 33q5 4 10 0' fill='none' stroke='%2314432f' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;600;700&display=swap"
+    />
+    <style>
+      :root {
+        --green: #14432f;
+        --cream: #fbf6ea;
+        --card: #fff;
+        --orange: #e8622c;
+        --ink: #1d241f;
+        --muted: #5c665f;
+        --line: #e4dcc8;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family:
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+        background: var(--cream);
+        color: var(--ink);
+        line-height: 1.6;
+      }
+      .wrap {
+        width: min(1040px, 100% - 32px);
+        margin: auto;
+      }
+      header {
+        background: var(--green);
+        color: var(--cream);
+      }
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 18px 0;
+      }
+      nav strong {
+        font-size: 1.3rem;
+      }
+      nav a {
+        color: var(--cream);
+        text-decoration: none;
+        margin-left: 18px;
+      }
+      .hero {
+        padding: 64px 0 80px;
+      }
+      h1 {
+        font-size: clamp(2.2rem, 6vw, 4rem);
+        line-height: 1.05;
+        max-width: 14ch;
+        letter-spacing: -0.02em;
+      }
+      .hero p {
+        margin: 20px 0 28px;
+        max-width: 46ch;
+        font-size: 1.15rem;
+        opacity: 0.9;
+      }
+      .btn {
+        display: inline-block;
+        background: var(--orange);
+        color: #fff;
+        border: 0;
+        border-radius: 8px;
+        padding: 14px 26px;
+        font-weight: 600;
+        font-size: 1rem;
+        font-family: inherit;
+        cursor: pointer;
+        text-decoration: none;
+      }
+      .btn:disabled {
+        opacity: 0.6;
+        cursor: wait;
+      }
+      section {
+        padding: 56px 0;
+      }
+      h2 {
+        font-size: 1.8rem;
+        margin-bottom: 22px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 18px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .card p {
+        color: var(--muted);
+      }
+      .price {
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--green);
+      }
+      .price small {
+        font-size: 0.9rem;
+        font-weight: 400;
+        color: var(--muted);
+      }
+      .card .btn {
+        margin-top: auto;
+        text-align: center;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: var(--card);
+        border-radius: 14px;
+        overflow: hidden;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 12px 16px;
+        border-bottom: 1px solid var(--line);
+      }
+      th {
+        background: var(--green);
+        color: var(--cream);
+      }
+      form {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 24px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 16px;
+      }
+      label {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        font-weight: 600;
+      }
+      input,
+      select,
+      textarea {
+        font: inherit;
+        padding: 11px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #fff;
+        color: var(--ink);
+        width: 100%;
+      }
+      .full {
+        grid-column: 1/-1;
+      }
+      #total {
+        font-size: 1.3rem;
+        font-weight: 700;
+      }
+      #error {
+        color: #b3261e;
+        font-weight: 600;
+      }
+      #receipt {
+        background: var(--green);
+        color: var(--cream);
+        border-radius: 14px;
+        padding: 28px;
+      }
+      #receipt dl {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 8px 20px;
+        margin: 18px 0 22px;
+      }
+      #receipt dt {
+        opacity: 0.7;
+      }
+      #receipt dd {
+        font-weight: 600;
+        overflow-wrap: anywhere;
+      }
+      #cooking {
+        background: var(--green);
+        color: var(--cream);
+        border-radius: 14px;
+        padding: 44px 28px;
+        text-align: center;
+      }
+      #cooking p {
+        margin-top: 12px;
+        font-size: 1.2rem;
+        font-weight: 600;
+      }
+      #cooking .bowl {
+        animation: bowlBounce 0.6s ease-in-out infinite alternate;
+      }
+      #cooking .steam {
+        stroke-dasharray: 60;
+        animation: steamRise 1.2s ease-in-out infinite;
+      }
+      @keyframes bowlBounce {
+        to {
+          transform: translateY(-3px);
+        }
+      }
+      @keyframes steamRise {
+        0% {
+          stroke-dashoffset: 60;
+          opacity: 0;
+        }
+        50% {
+          opacity: 1;
+        }
+        100% {
+          stroke-dashoffset: 0;
+          opacity: 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #cooking .bowl,
+        #cooking .steam {
+          animation: none;
+        }
+      }
+      .contact {
+        text-align: center;
+      }
+      .contact p {
+        color: var(--muted);
+        margin-bottom: 20px;
+      }
+      .contact-actions {
+        display: flex;
+        gap: 14px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      .btn.alt {
+        background: var(--green);
+      }
+      [hidden] {
+        display: none !important;
+      }
+      footer {
+        text-align: center;
+        padding: 28px 0;
+        color: var(--muted);
+      }
 
-<header>
-  <div class="wrap">
-    <nav>
-      <strong style="display:flex;align-items:center;gap:10px"><svg width="40" height="40" viewBox="0 0 48 48" role="img" aria-label="EZ Eats logo"><rect x="2" y="2" width="44" height="44" rx="12" fill="#e8622c"/><path d="M17 11h14L17 23h14" fill="none" stroke="#fbf6ea" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 27h28c0 8-6 14-14 14S10 35 10 27z" fill="#fbf6ea"/><path d="M19 33q5 4 10 0" fill="none" stroke="#14432f" stroke-width="2.2" stroke-linecap="round"/></svg>EZ <span style="color:#e8622c">Eats</span></strong>
-      <div><a href="#plans">Plans</a><a href="#menu">Menu</a><a href="#plans">Order</a><a href="#contact">Contact</a></div>
-    </nav>
-    <div class="hero">
-      <h1>Real food, packed for your busy week.</h1>
-      <p>Pre-prepared lunch and dinner for students and employees. Affordable, nutritious and ready when you are.</p>
-      <a class="btn" href="#plans">Order your week</a>
-    </div>
-  </div>
-</header>
+      /* ---- layout and mascot styling ---- */
+      body {
+        font-family: "Nunito", system-ui, sans-serif;
+      }
+      h1,
+      h2,
+      h3,
+      nav strong,
+      .price {
+        font-family: "Fredoka", system-ui, sans-serif;
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        align-items: center;
+        gap: 32px;
+        padding: 40px 0 64px;
+      }
+      .hero-art {
+        justify-self: center;
+        width: min(380px, 100%);
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: var(--cream);
+        display: grid;
+        place-items: center;
+      }
+      .hero-art .buddy {
+        width: 82%;
+        height: 82%;
+        animation: float 3s ease-in-out infinite alternate;
+      }
+      @keyframes float {
+        to {
+          transform: translateY(-10px);
+        }
+      }
+      .btn {
+        border-radius: 999px;
+      }
+      section {
+        padding: 64px 0 16px;
+      }
+      h2 {
+        text-align: center;
+        margin-bottom: 28px;
+      }
+      .grid {
+        gap: 24px;
+      }
+      .card {
+        border: 2px solid var(--line);
+        border-radius: 24px;
+        align-items: center;
+        text-align: center;
+        padding: 28px 24px;
+      }
+      .card .buddy {
+        width: 120px;
+        height: 112px;
+      }
+      .card .btn {
+        width: 100%;
+      }
+      #plans .card:nth-child(3) {
+        border-color: var(--orange);
+      }
+      .table-scroll {
+        overflow-x: auto;
+        border: 2px solid var(--line);
+        border-radius: 24px;
+        background: var(--card);
+      }
+      table {
+        border-radius: 0;
+      }
+      form,
+      #receipt,
+      #cooking {
+        border-radius: 24px;
+      }
+      #receipt > .buddy {
+        width: 130px;
+        height: 120px;
+        display: block;
+        margin: 0 auto;
+        background: var(--cream);
+        border-radius: 50%;
+        padding: 8px;
+      }
+      #receipt h2 {
+        margin: 12px 0 0;
+      }
+      #cooking .bowl {
+        width: 150px;
+        height: 140px;
+        background: var(--cream);
+        border-radius: 50%;
+        padding: 10px;
+      }
+      .contact .buddy {
+        width: 130px;
+        height: 120px;
+      }
+      footer .buddy {
+        width: 80px;
+        height: 74px;
+        display: block;
+        margin: 0 auto 8px;
+      }
+      @media (max-width: 720px) {
+        .hero {
+          grid-template-columns: 1fr;
+        }
+        .hero-art {
+          width: 260px;
+        }
+        nav {
+          flex-wrap: wrap;
+          gap: 10px;
+        }
+        nav a {
+          margin: 0 14px 0 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .hero-art .buddy {
+          animation: none;
+        }
+        html {
+          scroll-behavior: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="b-main" viewBox="60 40 540 500">
+        <g
+          stroke="#14432f"
+          stroke-width="12"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          fill="#e8622c"
+        >
+          <path
+            d="M290 130 C285 90 305 70 335 65 C335 100 320 120 290 130Z"
+            fill="#14432f"
+          />
+          <path
+            d="M230 470 v35 q-5 18 -35 15 M340 470 v35 q5 18 35 15"
+            fill="none"
+            stroke-width="18"
+          />
+          <path
+            d="M285 130 C405 130 450 230 450 325 C450 435 385 485 285 485 C185 485 120 435 120 325 C120 230 165 130 285 130Z"
+          />
+          <path d="M130 350 Q75 370 85 425" fill="none" stroke-width="18" />
+          <path d="M438 355 Q465 385 490 360" fill="none" stroke-width="18" />
+          <path
+            d="M470 300 C490 285 495 265 495 240 C495 215 532 218 532 250 L527 290 H555 C578 290 578 318 560 320 C578 325 574 352 555 352 C570 360 562 386 540 383 C546 398 532 408 515 406 H470Z"
+          />
+          <path d="M527 320 H560 M527 352 H555" fill="none" stroke-width="8" />
+        </g>
+        <g
+          fill="none"
+          stroke="#14432f"
+          stroke-width="14"
+          stroke-linecap="round"
+        >
+          <path d="M200 270 q25 -30 50 0" />
+        </g>
+        <circle cx="345" cy="265" r="24" fill="#14432f" />
+        <circle cx="353" cy="256" r="8" fill="#fff" />
+        <ellipse cx="180" cy="320" rx="24" ry="14" fill="#fff" opacity="0.35" />
+        <ellipse cx="390" cy="320" rx="24" ry="14" fill="#fff" opacity="0.35" />
+        <path
+          d="M215 320 Q285 345 355 320 Q345 400 285 400 Q225 400 215 320Z"
+          fill="#14432f"
+          stroke="#14432f"
+          stroke-width="12"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M255 375 Q285 360 320 375 V415 C320 455 255 455 255 415Z"
+          fill="#ff9a76"
+          stroke="#14432f"
+          stroke-width="9"
+        />
+        <path
+          d="M288 385 V420"
+          stroke="#e8622c"
+          stroke-width="7"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="b-love" viewBox="60 40 540 500">
+        <g
+          stroke="#14432f"
+          stroke-width="12"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          fill="#e8622c"
+        >
+          <path
+            d="M290 130 C285 90 305 70 335 65 C335 100 320 120 290 130Z"
+            fill="#14432f"
+          />
+          <path
+            d="M230 470 v35 q-5 18 -35 15 M340 470 v35 q5 18 35 15"
+            fill="none"
+            stroke-width="18"
+          />
+          <path
+            d="M285 130 C405 130 450 230 450 325 C450 435 385 485 285 485 C185 485 120 435 120 325 C120 230 165 130 285 130Z"
+          />
+          <path d="M130 350 Q75 370 85 425" fill="none" stroke-width="18" />
+          <path d="M438 355 Q465 385 490 360" fill="none" stroke-width="18" />
+          <path
+            d="M470 300 C490 285 495 265 495 240 C495 215 532 218 532 250 L527 290 H555 C578 290 578 318 560 320 C578 325 574 352 555 352 C570 360 562 386 540 383 C546 398 532 408 515 406 H470Z"
+          />
+          <path d="M527 320 H560 M527 352 H555" fill="none" stroke-width="8" />
+        </g>
+        <path
+          d="M225 292 C170 260 195 220 225 248 C255 220 280 260 225 292Z"
+          fill="#fff"
+          stroke="#14432f"
+          stroke-width="8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M345 292 C290 260 315 220 345 248 C375 220 400 260 345 292Z"
+          fill="#fff"
+          stroke="#14432f"
+          stroke-width="8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M225 340 Q285 420 345 340Z"
+          fill="#14432f"
+          stroke="#14432f"
+          stroke-width="12"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="b-excited" viewBox="60 40 540 500">
+        <g
+          stroke="#14432f"
+          stroke-width="12"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          fill="#e8622c"
+        >
+          <path
+            d="M290 130 C285 90 305 70 335 65 C335 100 320 120 290 130Z"
+            fill="#14432f"
+          />
+          <path
+            d="M230 470 v35 q-5 18 -35 15 M340 470 v35 q5 18 35 15"
+            fill="none"
+            stroke-width="18"
+          />
+          <path
+            d="M285 130 C405 130 450 230 450 325 C450 435 385 485 285 485 C185 485 120 435 120 325 C120 230 165 130 285 130Z"
+          />
+          <path d="M130 350 Q75 370 85 425" fill="none" stroke-width="18" />
+          <path d="M438 355 Q465 385 490 360" fill="none" stroke-width="18" />
+          <path
+            d="M470 300 C490 285 495 265 495 240 C495 215 532 218 532 250 L527 290 H555 C578 290 578 318 560 320 C578 325 574 352 555 352 C570 360 562 386 540 383 C546 398 532 408 515 406 H470Z"
+          />
+          <path d="M527 320 H560 M527 352 H555" fill="none" stroke-width="8" />
+        </g>
+        <path
+          d="M225 230 l10 22 24 3 -18 16 5 24 -21 -12 -21 12 5 -24 -18 -16 24 -3Z"
+          fill="#fff"
+          stroke="#14432f"
+          stroke-width="8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M345 230 l10 22 24 3 -18 16 5 24 -21 -12 -21 12 5 -24 -18 -16 24 -3Z"
+          fill="#fff"
+          stroke="#14432f"
+          stroke-width="8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M205 325 H365 Q350 430 285 430 Q220 430 205 325Z"
+          fill="#14432f"
+          stroke="#14432f"
+          stroke-width="12"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="b-surprised" viewBox="60 40 540 500">
+        <g
+          stroke="#14432f"
+          stroke-width="12"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          fill="#e8622c"
+        >
+          <path
+            d="M290 130 C285 90 305 70 335 65 C335 100 320 120 290 130Z"
+            fill="#14432f"
+          />
+          <path
+            d="M230 470 v35 q-5 18 -35 15 M340 470 v35 q5 18 35 15"
+            fill="none"
+            stroke-width="18"
+          />
+          <path
+            d="M285 130 C405 130 450 230 450 325 C450 435 385 485 285 485 C185 485 120 435 120 325 C120 230 165 130 285 130Z"
+          />
+          <path d="M130 350 Q75 370 85 425" fill="none" stroke-width="18" />
+          <path d="M438 355 Q465 385 490 360" fill="none" stroke-width="18" />
+          <path
+            d="M470 300 C490 285 495 265 495 240 C495 215 532 218 532 250 L527 290 H555 C578 290 578 318 560 320 C578 325 574 352 555 352 C570 360 562 386 540 383 C546 398 532 408 515 406 H470Z"
+          />
+          <path d="M527 320 H560 M527 352 H555" fill="none" stroke-width="8" />
+        </g>
+        <circle cx="225" cy="260" r="28" fill="#14432f" />
+        <circle cx="233" cy="251" r="9" fill="#fff" />
+        <circle cx="345" cy="260" r="28" fill="#14432f" />
+        <circle cx="353" cy="251" r="9" fill="#fff" />
+        <ellipse cx="285" cy="370" rx="34" ry="44" fill="#14432f" />
+      </symbol>
+      <symbol id="b-sleepy" viewBox="60 40 540 500">
+        <g
+          stroke="#14432f"
+          stroke-width="12"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          fill="#e8622c"
+        >
+          <path
+            d="M290 130 C285 90 305 70 335 65 C335 100 320 120 290 130Z"
+            fill="#14432f"
+          />
+          <path
+            d="M230 470 v35 q-5 18 -35 15 M340 470 v35 q5 18 35 15"
+            fill="none"
+            stroke-width="18"
+          />
+          <path
+            d="M285 130 C405 130 450 230 450 325 C450 435 385 485 285 485 C185 485 120 435 120 325 C120 230 165 130 285 130Z"
+          />
+          <path d="M130 350 Q75 370 85 425" fill="none" stroke-width="18" />
+          <path d="M438 355 Q465 385 490 360" fill="none" stroke-width="18" />
+          <path
+            d="M470 300 C490 285 495 265 495 240 C495 215 532 218 532 250 L527 290 H555 C578 290 578 318 560 320 C578 325 574 352 555 352 C570 360 562 386 540 383 C546 398 532 408 515 406 H470Z"
+          />
+          <path d="M527 320 H560 M527 352 H555" fill="none" stroke-width="8" />
+        </g>
+        <path
+          d="M200 265 q25 25 50 0"
+          fill="none"
+          stroke="#14432f"
+          stroke-width="14"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M320 265 q25 25 50 0"
+          fill="none"
+          stroke="#14432f"
+          stroke-width="14"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M260 365 q25 15 50 0"
+          fill="none"
+          stroke="#14432f"
+          stroke-width="14"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M430 130 h35 l-35 40 h35"
+          fill="none"
+          stroke="#14432f"
+          stroke-width="10"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M490 75 h28 l-28 32 h28"
+          fill="none"
+          stroke="#14432f"
+          stroke-width="8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+    </svg>
 
-<main class="wrap">
-  <section>
-    <h2>Why EZ Eats?</h2>
-    <div class="grid">
-      <div class="card"><h3>💸 Affordable</h3><p>Weekly packages that are kind to a student budget and a salary before payday.</p></div>
-      <div class="card"><h3>🥗 Nutritious</h3><p>Balanced meals with protein, grains and vegetables.</p></div>
-      <div class="card"><h3>⏱️ Convenient</h3><p>No shopping, cooking or washing pots. Heat and eat.</p></div>
-    </div>
-  </section>
-
-  <section id="plans">
-    <h2>Weekly meal packages</h2>
-    <div class="grid">
-      <div class="card">
-        <h3>Lunch Pack</h3><p>5 lunches for school or work days.</p>
-        <div class="price">AED 149 <small>/ week</small></div>
-        <a class="btn" href="#order" data-plan="lunch" data-price="149">Choose lunch</a>
+    <header>
+      <div class="wrap">
+        <nav>
+          <strong style="display: flex; align-items: center; gap: 10px"
+            ><svg
+              width="40"
+              height="40"
+              viewBox="0 0 48 48"
+              role="img"
+              aria-label="EZ Eats logo"
+            >
+              <rect x="2" y="2" width="44" height="44" rx="12" fill="#e8622c" />
+              <path
+                d="M17 11h14L17 23h14"
+                fill="none"
+                stroke="#fbf6ea"
+                stroke-width="3.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path d="M10 27h28c0 8-6 14-14 14S10 35 10 27z" fill="#fbf6ea" />
+              <path
+                d="M19 33q5 4 10 0"
+                fill="none"
+                stroke="#14432f"
+                stroke-width="2.2"
+                stroke-linecap="round"
+              /></svg
+            >EZ <span style="color: #e8622c">Eats</span></strong
+          >
+          <div>
+            <a href="#plans">Plans</a><a href="#menu">Menu</a
+            ><a href="#plans">Order</a><a href="#contact">Contact</a>
+          </div>
+        </nav>
+        <div class="hero">
+          <div>
+            <h1>Real food, packed for your busy week.</h1>
+            <p>
+              Pre-prepared lunch and dinner for students and employees.
+              Affordable, nutritious and ready when you are.
+            </p>
+            <a class="btn" href="#plans">Order your week</a>
+          </div>
+          <div class="hero-art">
+            <svg class="buddy" aria-hidden="true"><use href="#b-main" /></svg>
+          </div>
+        </div>
       </div>
-      <div class="card">
-        <h3>Dinner Pack</h3><p>5 dinners so you can skip cooking tonight.</p>
-        <div class="price">AED 149 <small>/ week</small></div>
-        <a class="btn" href="#order" data-plan="dinner" data-price="149">Choose dinner</a>
-      </div>
-      <div class="card">
-        <h3>Full Day Pack</h3><p>5 lunches and 5 dinners. Best value.</p>
-        <div class="price">AED 249 <small>/ week</small></div>
-        <a class="btn" href="#order" data-plan="full" data-price="249">Choose full day</a>
-      </div>
-    </div>
-  </section>
+    </header>
 
-  <section id="menu">
-    <h2>This week's menu</h2>
-    <table>
-      <tr><th>Day</th><th>Lunch</th><th>Dinner</th></tr>
-      <tr><td>Monday</td><td>Chicken rice bowl</td><td>Lentil soup and bread</td></tr>
-      <tr><td>Tuesday</td><td>Beef and vegetable stir-fry</td><td>Grilled fish with potatoes</td></tr>
-      <tr><td>Wednesday</td><td>Chickpea curry with rice</td><td>Chicken pasta</td></tr>
-      <tr><td>Thursday</td><td>Chicken wrap and salad</td><td>Vegetable biryani</td></tr>
-      <tr><td>Friday</td><td>Chicken adobo with rice</td><td>Beef kofta with couscous</td></tr>
-    </table>
-  </section>
+    <main class="wrap">
+      <section>
+        <h2>Why EZ Eats?</h2>
+        <div class="grid">
+          <div class="card">
+            <svg class="buddy" aria-hidden="true"><use href="#b-love" /></svg>
+            <h3>Affordable</h3>
+            <p>
+              Weekly packages that are kind to a student budget and a salary
+              before payday.
+            </p>
+          </div>
+          <div class="card">
+            <svg class="buddy" aria-hidden="true">
+              <use href="#b-excited" />
+            </svg>
+            <h3>Nutritious</h3>
+            <p>Balanced meals with protein, grains and vegetables.</p>
+          </div>
+          <div class="card">
+            <svg class="buddy" aria-hidden="true">
+              <use href="#b-surprised" />
+            </svg>
+            <h3>Convenient</h3>
+            <p>No shopping, cooking or washing pots. Heat and eat.</p>
+          </div>
+        </div>
+      </section>
 
-  <section id="order" hidden>
-    <h2>Place your order</h2>
+      <section id="plans">
+        <h2>Weekly meal packages</h2>
+        <div class="grid">
+          <div class="card">
+            <svg class="buddy" aria-hidden="true"><use href="#b-main" /></svg>
+            <h3>Lunch Pack</h3>
+            <p>5 lunches for school or work days.</p>
+            <div class="price">AED 149 <small>/ week</small></div>
+            <a class="btn" href="#order" data-plan="lunch" data-price="149"
+              >Choose lunch</a
+            >
+          </div>
+          <div class="card">
+            <svg class="buddy" aria-hidden="true"><use href="#b-sleepy" /></svg>
+            <h3>Dinner Pack</h3>
+            <p>5 dinners so you can skip cooking tonight.</p>
+            <div class="price">AED 149 <small>/ week</small></div>
+            <a class="btn" href="#order" data-plan="dinner" data-price="149"
+              >Choose dinner</a
+            >
+          </div>
+          <div class="card">
+            <svg class="buddy" aria-hidden="true">
+              <use href="#b-excited" />
+            </svg>
+            <h3>Full Day Pack</h3>
+            <p>5 lunches and 5 dinners. Best value.</p>
+            <div class="price">AED 249 <small>/ week</small></div>
+            <a class="btn" href="#order" data-plan="full" data-price="249"
+              >Choose full day</a
+            >
+          </div>
+        </div>
+      </section>
 
-    <form id="orderForm">
-      <input type="hidden" name="plan">
-      <div class="full">Your package: <strong id="chosen"></strong> · <a href="#plans">Change</a></div>
-      <label>Your name <input name="name" required maxlength="80"></label>
-      <label>Phone number <input name="phone" type="tel" required maxlength="20"></label>
-      <label>I am a
-        <select name="customerType"><option>Student</option><option>Employee</option><option>Busy individuals</option><option>Other</option></select>
-      </label>
-      <label>Number of weeks <input name="weeks" type="number" min="1" max="8" value="1" required></label>
-      <label class="full">How would you like to pay?
-        <select name="paymentMethod" required>
-          <option value="Credit card">Credit card</option>
-          <option value="Cash on delivery">Cash on delivery</option>
-        </select>
-      </label>
-      <label class="full">Preferred delivery time
-        <select name="preferredTime" required>
-          <option value="" disabled selected>Choose a time slot</option>
-          <option>7:00 AM - 9:00 AM</option>
-          <option>11:00 AM - 1:00 PM</option>
-          <option>1:00 PM - 3:00 PM</option>
-          <option>5:00 PM - 7:00 PM</option>
-          <option>7:00 PM - 9:00 PM</option>
-        </select>
-      </label>
-      <label class="full">Delivery address <input name="address" required maxlength="200"></label>
-      <label class="full">Notes (allergies, preferences) <textarea name="notes" rows="3" maxlength="300"></textarea></label>
-      <div class="full" id="total"></div>
-      <div class="full" id="error" role="alert"></div>
-      <div class="full"><button class="btn" type="submit">Place order</button></div>
-    </form>
+      <section id="menu">
+        <h2>This week's menu</h2>
+        <div class="table-scroll">
+          <table>
+            <tr>
+              <th>Day</th>
+              <th>Lunch</th>
+              <th>Dinner</th>
+            </tr>
+            <tr>
+              <td>Monday</td>
+              <td>Chicken rice bowl</td>
+              <td>Lentil soup and bread</td>
+            </tr>
+            <tr>
+              <td>Tuesday</td>
+              <td>Beef and vegetable stir-fry</td>
+              <td>Grilled fish with potatoes</td>
+            </tr>
+            <tr>
+              <td>Wednesday</td>
+              <td>Chickpea curry with rice</td>
+              <td>Chicken pasta</td>
+            </tr>
+            <tr>
+              <td>Thursday</td>
+              <td>Chicken wrap and salad</td>
+              <td>Vegetable biryani</td>
+            </tr>
+            <tr>
+              <td>Friday</td>
+              <td>Chicken adobo with rice</td>
+              <td>Beef kofta with couscous</td>
+            </tr>
+          </table>
+        </div>
+      </section>
 
-    <div id="cooking" hidden aria-live="polite">
-      <svg viewBox="0 0 48 48" aria-hidden="true">
-        <path class="steam" d="M17 8h14L17 20h14" fill="none" stroke="#e8622c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <g class="bowl"><path d="M10 27h28c0 8-6 14-14 14S10 35 10 27z" fill="#fbf6ea"/><path d="M19 33q5 4 10 0" fill="none" stroke="#14432f" stroke-width="2.2" stroke-linecap="round"/></g>
-      </svg>
-      <p>Packing your order…</p>
-    </div>
+      <section id="order" hidden>
+        <h2>Place your order</h2>
 
-    <div id="receipt" hidden aria-live="polite">
-      <h2>🚀 Order received!</h2>
-      <dl>
-        <dt>Order no.</dt><dd id="rId"></dd>
-        <dt>Name</dt><dd id="rName"></dd>
-        <dt>Order</dt><dd id="rOrder"></dd>
-        <dt>Total</dt><dd id="rTotal"></dd>
-        <dt>Payment</dt><dd id="rPay"></dd>
-        <dt>Preferred time</dt><dd id="rPref"></dd>
-        <dt>Delivery time</dt><dd id="rTime"></dd>
-      </dl>
-      <button class="btn" id="again">Order again</button>
-    </div>
-  </section>
+        <form id="orderForm">
+          <input type="hidden" name="plan" />
+          <div class="full">
+            Your package: <strong id="chosen"></strong> ·
+            <a href="#plans">Change</a>
+          </div>
+          <label>Your name <input name="name" required maxlength="80" /></label>
+          <label
+            >Phone number
+            <input name="phone" type="tel" required maxlength="20"
+          /></label>
+          <label
+            >I am a
+            <select name="customerType">
+              <option>Student</option>
+              <option>Employee</option>
+              <option>Busy individuals</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label
+            >Number of weeks
+            <input
+              name="weeks"
+              type="number"
+              min="1"
+              max="8"
+              value="1"
+              required
+          /></label>
+          <label class="full"
+            >How would you like to pay?
+            <select name="paymentMethod" required>
+              <option value="Credit card">Credit card</option>
+              <option value="Cash on delivery">Cash on delivery</option>
+            </select>
+          </label>
+          <label class="full"
+            >Preferred delivery time
+            <select name="preferredTime" required>
+              <option value="" disabled selected>Choose a time slot</option>
+              <option>7:00 AM - 9:00 AM</option>
+              <option>11:00 AM - 1:00 PM</option>
+              <option>1:00 PM - 3:00 PM</option>
+              <option>5:00 PM - 7:00 PM</option>
+              <option>7:00 PM - 9:00 PM</option>
+            </select>
+          </label>
+          <label class="full"
+            >Delivery address <input name="address" required maxlength="200"
+          /></label>
+          <label class="full"
+            >Notes (allergies, preferences)
+            <textarea name="notes" rows="3" maxlength="300"></textarea>
+          </label>
+          <div class="full" id="total"></div>
+          <div class="full" id="error" role="alert"></div>
+          <div class="full">
+            <button class="btn" type="submit">Place order</button>
+          </div>
+        </form>
 
-  <section id="contact" class="contact">
-    <h2>Need help? Talk to us</h2>
-    <p>Questions about your order, delivery or allergies? Our customer service is happy to help.</p>
-    <div class="contact-actions">
-      <a class="btn" id="callLink" href="#">📞 Call us</a>
-      <a class="btn alt" id="msgLink" href="#" target="_blank" rel="noopener">💬 Message us on WhatsApp</a>
-    </div>
-    <p style="margin-top:16px" id="contactNumber"></p>
-  </section>
-</main>
+        <div id="cooking" hidden aria-live="polite">
+          <svg class="bowl" aria-hidden="true"><use href="#b-excited" /></svg>
+          <p>Packing your order…</p>
+        </div>
 
-<footer>EZ Eats · Affordable, nutritious, convenient.</footer>
+        <div id="receipt" hidden aria-live="polite">
+          <svg class="buddy" aria-hidden="true"><use href="#b-love" /></svg>
+          <h2>🚀 Order received!</h2>
+          <dl>
+            <dt>Order no.</dt>
+            <dd id="rId"></dd>
+            <dt>Name</dt>
+            <dd id="rName"></dd>
+            <dt>Order</dt>
+            <dd id="rOrder"></dd>
+            <dt>Total</dt>
+            <dd id="rTotal"></dd>
+            <dt>Payment</dt>
+            <dd id="rPay"></dd>
+            <dt>Preferred time</dt>
+            <dd id="rPref"></dd>
+            <dt>Delivery time</dt>
+            <dd id="rTime"></dd>
+          </dl>
+          <button class="btn" id="again">Order again</button>
+        </div>
+      </section>
 
-<script>
-  // ---- Customer service: change the number here and everything updates ----
-  const SUPPORT_PHONE = '+971500000000';        // PLACEHOLDER - put the real number here
-  const SUPPORT_DISPLAY = '+971 50 000 0000';
-  document.getElementById('callLink').href = 'tel:' + SUPPORT_PHONE;
-  document.getElementById('msgLink').href = 'https://wa.me/' + SUPPORT_PHONE.replace(/\D/g, '') +
-    '?text=' + encodeURIComponent('Hello EZ Eats, I need help with my order.');
-  document.getElementById('contactNumber').textContent = 'Phone / WhatsApp: ' + SUPPORT_DISPLAY;
+      <section id="contact" class="contact">
+        <svg class="buddy" aria-hidden="true"><use href="#b-main" /></svg>
+        <h2>Need help? Talk to us</h2>
+        <p>
+          Questions about your order, delivery or allergies? Our customer
+          service is happy to help.
+        </p>
+        <div class="contact-actions">
+          <a class="btn" id="callLink" href="#">📞 Call us</a>
+          <a
+            class="btn alt"
+            id="msgLink"
+            href="#"
+            target="_blank"
+            rel="noopener"
+            >💬 Message us on WhatsApp</a
+          >
+        </div>
+        <p style="margin-top: 16px" id="contactNumber"></p>
+      </section>
+    </main>
 
-  const form = document.getElementById('orderForm');
-  const receipt = document.getElementById('receipt');
-  const cooking = document.getElementById('cooking');
-  const wait = (ms) => new Promise(resolve => setTimeout(resolve, ms));
-  const errorBox = document.getElementById('error');
-  const set = (id, text) => document.getElementById(id).textContent = text;
+    <footer>
+      <svg class="buddy" aria-hidden="true"><use href="#b-sleepy" /></svg>EZ
+      Eats · Affordable, nutritious, convenient.
+    </footer>
 
-  const orderSection = document.getElementById('order');
-  let pack; // the package the customer clicked
+    <script>
+      // ---- Customer service: change the number here and everything updates ----
+      const SUPPORT_PHONE = "+971500000000"; // PLACEHOLDER - put the real number here
+      const SUPPORT_DISPLAY = "+971 50 000 0000";
+      document.getElementById("callLink").href = "tel:" + SUPPORT_PHONE;
+      document.getElementById("msgLink").href =
+        "https://wa.me/" +
+        SUPPORT_PHONE.replace(/\D/g, "") +
+        "?text=" +
+        encodeURIComponent("Hello EZ Eats, I need help with my order.");
+      document.getElementById("contactNumber").textContent =
+        "Phone / WhatsApp: " + SUPPORT_DISPLAY;
 
-  function updateTotal() {
-    if (pack) set('total', 'Total: AED ' + pack.price * (Number(form.weeks.value) || 0));
-  }
-  form.addEventListener('input', updateTotal);
+      const form = document.getElementById("orderForm");
+      const receipt = document.getElementById("receipt");
+      const cooking = document.getElementById("cooking");
+      const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+      const errorBox = document.getElementById("error");
+      const set = (id, text) =>
+        (document.getElementById(id).textContent = text);
 
-  document.querySelectorAll('[data-plan]').forEach(link =>
-    link.addEventListener('click', () => {
-      const card = link.closest('.card');
-      pack = { price: Number(link.dataset.price) };
-      form.plan.value = link.dataset.plan;
-      set('chosen', card.querySelector('h3').textContent + ' (AED ' + pack.price + ' / week)');
-      errorBox.textContent = '';
-      orderSection.hidden = false;
-      form.hidden = false;
-      receipt.hidden = true;
-      updateTotal();
-    }));
+      const orderSection = document.getElementById("order");
+      let pack; // the package the customer clicked
 
-  form.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    errorBox.textContent = '';
-    const button = form.querySelector('button');
-    button.disabled = true;
+      function updateTotal() {
+        if (pack)
+          set(
+            "total",
+            "Total: AED " + pack.price * (Number(form.weeks.value) || 0),
+          );
+      }
+      form.addEventListener("input", updateTotal);
 
-    const paymentChoice = form.paymentMethod.value; // read before form.reset()
-    try {
-      const response = await fetch('/api/orders', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+      document.querySelectorAll("[data-plan]").forEach((link) =>
+        link.addEventListener("click", () => {
+          const card = link.closest(".card");
+          pack = { price: Number(link.dataset.price) };
+          form.plan.value = link.dataset.plan;
+          set(
+            "chosen",
+            card.querySelector("h3").textContent +
+              " (AED " +
+              pack.price +
+              " / week)",
+          );
+          errorBox.textContent = "";
+          orderSection.hidden = false;
+          form.hidden = false;
+          receipt.hidden = true;
+          updateTotal();
+        }),
+      );
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        errorBox.textContent = "";
+        const button = form.querySelector("button");
+        button.disabled = true;
+
+        const paymentChoice = form.paymentMethod.value; // read before form.reset()
+        try {
+          const response = await fetch("/api/orders", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(Object.fromEntries(new FormData(form))),
+          });
+          const order = await response.json();
+          if (!response.ok) throw new Error(order.error);
+
+          set("rId", "#" + order.id);
+          set("rName", order.name);
+          set("rOrder", order.plan + " × " + order.weeks + " week(s)");
+          set("rTotal", "AED " + order.total);
+          set("rPay", order.paymentMethod || paymentChoice);
+          set("rPref", order.preferredTime);
+          set("rTime", order.deliveryTime);
+          form.reset();
+          updateTotal();
+          form.hidden = true;
+          cooking.hidden = false;
+          cooking.scrollIntoView();
+          await wait(2200);
+          cooking.hidden = true;
+          receipt.hidden = false;
+          receipt.scrollIntoView();
+        } catch (err) {
+          errorBox.textContent =
+            "Order not sent. " + (err.message || "Is the server running?");
+        } finally {
+          button.disabled = false;
+        }
       });
-      const order = await response.json();
-      if (!response.ok) throw new Error(order.error);
 
-      set('rId', '#' + order.id);
-      set('rName', order.name);
-      set('rOrder', order.plan + ' × ' + order.weeks + ' week(s)');
-      set('rTotal', 'AED ' + order.total);
-      set('rPay', order.paymentMethod || paymentChoice);
-      set('rPref', order.preferredTime);
-      set('rTime', order.deliveryTime);
-      form.reset();
-      updateTotal();
-      form.hidden = true;
-      cooking.hidden = false;
-      cooking.scrollIntoView();
-      await wait(2200);
-      cooking.hidden = true;
-      receipt.hidden = false;
-      receipt.scrollIntoView();
-    } catch (err) {
-      errorBox.textContent = 'Order not sent. ' + (err.message || 'Is the server running?');
-    } finally {
-      button.disabled = false;
-    }
-  });
-
-  document.getElementById('again').addEventListener('click', () => {
-    orderSection.hidden = true;
-    document.getElementById('plans').scrollIntoView();
-  });
-</script>
-</body>
+      document.getElementById("again").addEventListener("click", () => {
+        orderSection.hidden = true;
+        document.getElementById("plans").scrollIntoView();
+      });
+    </script>
+  </body>
 </html>
