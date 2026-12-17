@@ -84,18 +84,18 @@
     <div class="grid">
       <div class="card">
         <h3>Lunch Pack</h3><p>5 lunches for school or work days.</p>
-        <div class="price">AED 90 <small>/ week</small></div>
-        <a class="btn" href="#order" data-plan="lunch" data-price="90">Choose lunch</a>
+        <div class="price">AED 149 <small>/ week</small></div>
+        <a class="btn" href="#order" data-plan="lunch" data-price="149">Choose lunch</a>
       </div>
       <div class="card">
         <h3>Dinner Pack</h3><p>5 dinners so you can skip cooking tonight.</p>
-        <div class="price">AED 100 <small>/ week</small></div>
-        <a class="btn" href="#order" data-plan="dinner" data-price="100">Choose dinner</a>
+        <div class="price">AED 149 <small>/ week</small></div>
+        <a class="btn" href="#order" data-plan="dinner" data-price="149">Choose dinner</a>
       </div>
       <div class="card">
         <h3>Full Day Pack</h3><p>5 lunches and 5 dinners. Best value.</p>
-        <div class="price">AED 175 <small>/ week</small></div>
-        <a class="btn" href="#order" data-plan="full" data-price="175">Choose full day</a>
+        <div class="price">AED 249 <small>/ week</small></div>
+        <a class="btn" href="#order" data-plan="full" data-price="249">Choose full day</a>
       </div>
     </div>
   </section>
@@ -124,6 +124,12 @@
         <select name="customerType"><option>Student</option><option>Employee</option><option>Busy individuals</option><option>Other</option></select>
       </label>
       <label>Number of weeks <input name="weeks" type="number" min="1" max="8" value="1" required></label>
+      <label class="full">How would you like to pay?
+        <select name="paymentMethod" required>
+          <option value="Credit card">Credit card</option>
+          <option value="Cash on delivery">Cash on delivery</option>
+        </select>
+      </label>
       <label class="full">Delivery address <input name="address" required maxlength="200"></label>
       <label class="full">Notes (allergies, preferences) <textarea name="notes" rows="3" maxlength="300"></textarea></label>
       <div class="full" id="total"></div>
@@ -146,6 +152,7 @@
         <dt>Name</dt><dd id="rName"></dd>
         <dt>Order</dt><dd id="rOrder"></dd>
         <dt>Total</dt><dd id="rTotal"></dd>
+        <dt>Payment</dt><dd id="rPay"></dd>
         <dt>Delivery time</dt><dd id="rTime"></dd>
       </dl>
       <button class="btn" id="again">Order again</button>
@@ -190,6 +197,7 @@
     const button = form.querySelector('button');
     button.disabled = true;
 
+    const paymentChoice = form.paymentMethod.value; // read before form.reset()
     try {
       const response = await fetch('/api/orders', {
         method: 'POST',
@@ -203,6 +211,7 @@
       set('rName', order.name);
       set('rOrder', order.plan + ' × ' + order.weeks + ' week(s)');
       set('rTotal', 'AED ' + order.total);
+      set('rPay', order.paymentMethod || paymentChoice);
       set('rTime', order.deliveryTime);
       form.reset();
       updateTotal();

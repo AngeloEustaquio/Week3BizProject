@@ -23,9 +23,9 @@ db.exec(`
 // Prices are kept on the server so nobody can change them from the browser.
 // If you edit these, update the cards in public/index.html too.
 const PLANS = {
-  lunch: { label: "Lunch Pack (5 lunches)", price: 90 },
-  dinner: { label: "Dinner Pack (5 dinners)", price: 100 },
-  full: { label: "Full Day Pack (5 lunches + 5 dinners)", price: 175 },
+  lunch: { label: "Lunch Pack (5 lunches)", price: 149 },
+  dinner: { label: "Dinner Pack (5 dinners)", price: 149 },
+  full: { label: "Full Day Pack (5 lunches + 5 dinners)", price: 249 },
 };
 
 function sarcasticDeliveryTime() {
