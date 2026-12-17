@@ -16,12 +16,18 @@ db.exec(`
     total_aed     INTEGER NOT NULL,
     notes         TEXT,
     delivery_time TEXT NOT NULL,
-    created_at    TEXT DEFAULT (datetime('now', '+4 hours'))
+    created_at    TEXT DEFAULT (datetime('now', '+4 hours')),
+    payment_method TEXT
   )
 `);
+// Older databases were created without the payment column, so add it once
+if (!db.prepare("PRAGMA table_info(orders)").all().some((c) => c.name === "payment_method")) {
+  db.exec("ALTER TABLE orders ADD COLUMN payment_method TEXT");
+}
 
 // Prices are kept on the server so nobody can change them from the browser.
 // If you edit these, update the cards in public/index.html too.
+const PAYMENT_METHODS = ["Credit card", "Cash on delivery"];
 const PLANS = {
   lunch: { label: "Lunch Pack (5 lunches)", price: 149 },
   dinner: { label: "Dinner Pack (5 dinners)", price: 149 },
@@ -59,6 +65,9 @@ app.post("/api/orders", (req, res) => {
   const customerType = CUSTOMER_TYPES.includes(body.customerType)
     ? body.customerType
     : "Other";
+  const paymentMethod = PAYMENT_METHODS.includes(body.paymentMethod)
+    ? body.paymentMethod
+    : null;
   const weeks = Number(body.weeks);
   const plan = Object.hasOwn(PLANS, body.plan) ? PLANS[body.plan] : null;
 
@@ -67,6 +76,7 @@ app.post("/api/orders", (req, res) => {
     !phone ||
     !address ||
     !plan ||
+    !paymentMethod ||
     !Number.isInteger(weeks) ||
     weeks < 1 ||
     weeks > 8
@@ -75,7 +85,7 @@ app.post("/api/orders", (req, res) => {
       .status(400)
       .json({
         error:
-          "Please fill in your name, phone, address, plan and 1 to 8 weeks.",
+          "Please fill in your name, phone, address, plan, payment method and 1 to 8 weeks.",
       });
   }
 
@@ -85,8 +95,8 @@ app.post("/api/orders", (req, res) => {
   const result = db
     .prepare(
       `
-    INSERT INTO orders (name, phone, address, customer_type, plan, weeks, total_aed, notes, delivery_time)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+    INSERT INTO orders (name, phone, address, customer_type, plan, weeks, total_aed, notes, delivery_time, payment_method)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
   `,
     )
     .run(
@@ -99,6 +109,7 @@ app.post("/api/orders", (req, res) => {
       total,
       notes,
       deliveryTime,
+      paymentMethod,
     );
 
   res.status(201).json({
@@ -107,6 +118,7 @@ app.post("/api/orders", (req, res) => {
     plan: plan.label,
     weeks,
     total,
+    paymentMethod,
     deliveryTime,
   });
 });
@@ -116,19 +128,27 @@ app.get("/api/orders", (req, res) => {
   res.json(db.prepare("SELECT * FROM orders ORDER BY id DESC").all());
 });
 
+// Send errors (like broken JSON) back as JSON so the website can show them
+app.use((err, req, res, next) => {
+  console.error(err);
+  res
+    .status(err.status || 500)
+    .json({ error: err.status === 400 ? "Invalid request." : "Something went wrong. Please try again." });
+});
+
 // "node server.js orders" prints saved orders instead of starting the website
 if (process.argv[2] === "orders") {
   console.table(
     db
       .prepare(
-        "SELECT id, name, phone, plan, weeks, total_aed, created_at FROM orders ORDER BY id DESC",
+        "SELECT id, name, phone, plan, weeks, total_aed, payment_method, created_at FROM orders ORDER BY id DESC",
       )
       .all(),
   );
 } else {
   const PORT = process.env.PORT || 3300;
   app.listen(PORT, () => {
-    console.log(`PackedMeal is running at http://localhost:${PORT}`);
+    console.log(`EZ Eats is running at http://localhost:${PORT}`);
     console.log(`Dashboard: http://localhost:${PORT}/dashboard.html`);
   });
 }

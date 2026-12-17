@@ -3,7 +3,7 @@ const { DatabaseSync } = require('node:sqlite');
 
 const site = process.argv[2];
 if (!site) {
-  console.log('Usage: node import-orders.js https://your-app.onrender.com');
+  console.log('Usage: node check.js https://your-app.onrender.com');
   process.exit(1);
 }
 
