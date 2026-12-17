@@ -17,17 +17,29 @@ db.exec(`
     notes         TEXT,
     delivery_time TEXT NOT NULL,
     created_at    TEXT DEFAULT (datetime('now', '+4 hours')),
-    payment_method TEXT
+    payment_method TEXT,
+    preferred_time TEXT
   )
 `);
 // Older databases were created without the payment column, so add it once
 if (!db.prepare("PRAGMA table_info(orders)").all().some((c) => c.name === "payment_method")) {
   db.exec("ALTER TABLE orders ADD COLUMN payment_method TEXT");
 }
+if (!db.prepare("PRAGMA table_info(orders)").all().some((c) => c.name === "preferred_time")) {
+  db.exec("ALTER TABLE orders ADD COLUMN preferred_time TEXT");
+}
 
 // Prices are kept on the server so nobody can change them from the browser.
 // If you edit these, update the cards in public/index.html too.
 const PAYMENT_METHODS = ["Credit card", "Cash on delivery"];
+// If you edit these, update the dropdown in public/index.html too.
+const DELIVERY_SLOTS = [
+  "7:00 AM - 9:00 AM",
+  "11:00 AM - 1:00 PM",
+  "1:00 PM - 3:00 PM",
+  "5:00 PM - 7:00 PM",
+  "7:00 PM - 9:00 PM",
+];
 const PLANS = {
   lunch: { label: "Lunch Pack (5 lunches)", price: 149 },
   dinner: { label: "Dinner Pack (5 dinners)", price: 149 },
@@ -68,6 +80,9 @@ app.post("/api/orders", (req, res) => {
   const paymentMethod = PAYMENT_METHODS.includes(body.paymentMethod)
     ? body.paymentMethod
     : null;
+  const preferredTime = DELIVERY_SLOTS.includes(body.preferredTime)
+    ? body.preferredTime
+    : null;
   const weeks = Number(body.weeks);
   const plan = Object.hasOwn(PLANS, body.plan) ? PLANS[body.plan] : null;
 
@@ -77,6 +92,7 @@ app.post("/api/orders", (req, res) => {
     !address ||
     !plan ||
     !paymentMethod ||
+    !preferredTime ||
     !Number.isInteger(weeks) ||
     weeks < 1 ||
     weeks > 8
@@ -85,7 +101,7 @@ app.post("/api/orders", (req, res) => {
       .status(400)
       .json({
         error:
-          "Please fill in your name, phone, address, plan, payment method and 1 to 8 weeks.",
+          "Please fill in your name, phone, address, plan, payment method, preferred delivery time and 1 to 8 weeks.",
       });
   }
 
@@ -95,8 +111,8 @@ app.post("/api/orders", (req, res) => {
   const result = db
     .prepare(
       `
-    INSERT INTO orders (name, phone, address, customer_type, plan, weeks, total_aed, notes, delivery_time, payment_method)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    INSERT INTO orders (name, phone, address, customer_type, plan, weeks, total_aed, notes, delivery_time, payment_method, preferred_time)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
   `,
     )
     .run(
@@ -110,6 +126,7 @@ app.post("/api/orders", (req, res) => {
       notes,
       deliveryTime,
       paymentMethod,
+      preferredTime,
     );
 
   res.status(201).json({
@@ -119,6 +136,7 @@ app.post("/api/orders", (req, res) => {
     weeks,
     total,
     paymentMethod,
+    preferredTime,
     deliveryTime,
   });
 });
@@ -141,7 +159,7 @@ if (process.argv[2] === "orders") {
   console.table(
     db
       .prepare(
-        "SELECT id, name, phone, plan, weeks, total_aed, payment_method, created_at FROM orders ORDER BY id DESC",
+        "SELECT id, name, phone, plan, weeks, total_aed, payment_method, preferred_time, created_at FROM orders ORDER BY id DESC",
       )
       .all(),
   );

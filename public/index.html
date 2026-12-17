@@ -134,6 +134,16 @@
           <option value="Cash on delivery">Cash on delivery</option>
         </select>
       </label>
+      <label class="full">Preferred delivery time
+        <select name="preferredTime" required>
+          <option value="" disabled selected>Choose a time slot</option>
+          <option>7:00 AM - 9:00 AM</option>
+          <option>11:00 AM - 1:00 PM</option>
+          <option>1:00 PM - 3:00 PM</option>
+          <option>5:00 PM - 7:00 PM</option>
+          <option>7:00 PM - 9:00 PM</option>
+        </select>
+      </label>
       <label class="full">Delivery address <input name="address" required maxlength="200"></label>
       <label class="full">Notes (allergies, preferences) <textarea name="notes" rows="3" maxlength="300"></textarea></label>
       <div class="full" id="total"></div>
@@ -157,6 +167,7 @@
         <dt>Order</dt><dd id="rOrder"></dd>
         <dt>Total</dt><dd id="rTotal"></dd>
         <dt>Payment</dt><dd id="rPay"></dd>
+        <dt>Preferred time</dt><dd id="rPref"></dd>
         <dt>Delivery time</dt><dd id="rTime"></dd>
       </dl>
       <button class="btn" id="again">Order again</button>
@@ -234,6 +245,7 @@
       set('rOrder', order.plan + ' × ' + order.weeks + ' week(s)');
       set('rTotal', 'AED ' + order.total);
       set('rPay', order.paymentMethod || paymentChoice);
+      set('rPref', order.preferredTime);
       set('rTime', order.deliveryTime);
       form.reset();
       updateTotal();

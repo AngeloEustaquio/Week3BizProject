@@ -38,7 +38,7 @@
       <table>
         <thead><tr>
           <th>No.</th><th>Name</th><th>Phone</th><th>Address</th><th>Type</th><th>Package</th>
-          <th>Weeks</th><th>Total (AED)</th><th>Payment</th><th>Notes</th><th>Delivery time</th><th>Ordered at</th>
+          <th>Weeks</th><th>Total (AED)</th><th>Payment</th><th>Preferred time</th><th>Notes</th><th>Delivery time</th><th>Ordered at</th>
         </tr></thead>
         <tbody id="rows"></tbody>
       </table>
@@ -49,7 +49,7 @@
 <script>
   const $ = (id) => document.getElementById(id);
   const columns = ['id', 'name', 'phone', 'address', 'customer_type', 'plan', 'weeks',
-                   'total_aed', 'payment_method', 'notes', 'delivery_time', 'created_at'];
+                   'total_aed', 'payment_method', 'preferred_time', 'notes', 'delivery_time', 'created_at'];
 
   async function loadOrders() {
     $('error').textContent = '';
